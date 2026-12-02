@@ -12,7 +12,7 @@ void render(frameBuffer& frameBuffer) {
     return;
 }
 
-// Brensenham's Line drawing algorithm
+// Brensenham's Line drawing algorithm TODOOOO: change the signature from & to * maybe
 void drawLine(int x0, int y0, int x1, int y1, uint32_t colour, frameBuffer& fb)
 {
     // TODO! add a x count and y count so that it doesn't run and calculate the points that are out of bounds.

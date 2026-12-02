@@ -87,11 +87,13 @@ VertexCortexApp
 
 void testCode(frameBuffer* fb, Window* window) {
 
-	//drawLine(20, 40, 70, 80, packColoruBGR(0, 0, 0), *MainWindow.mainBuffer);
+	//drawLine(200, 400, 70, 200, packColourBGR(255, 255, 255), *window->mainBuffer);
+
+	drawLineGPU(200, 400, 70, 200, packColourBGR(255, 255, 255), window->mainBuffer);
 
 	//drawRect(70, 100, 60, 60, packColourBGR(255, 255, 255), *window->mainBuffer);
 
-	drawRectGPU(70, 100, 60, 60, packColourBGR(255, 255, 255), window->mainBuffer);
+	//drawRectGPU(70, 100, 60, 60, packColourBGR(255, 255, 255), window->mainBuffer);
 
 	// Test values!!
 	Vec2 A = { 400, 500 };
@@ -104,7 +106,7 @@ void testCode(frameBuffer* fb, Window* window) {
 	Vertex2 Bv = { Vec2(400, 100), Colour(0, 255, 0) };
 	Vertex2 Cv = { Vec2(600, 500), Colour(0, 0, 255) };
 
-	drawTriangle(Av, Bv, Cv, *fb);
+	//drawTriangle(Av, Bv, Cv, *fb);
 
 	//drawRectKernel<<>>
 

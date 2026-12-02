@@ -107,14 +107,14 @@
     <ClInclude Include="framebuffer.h">
       <Filter>Header Files\Platform\Win32</Filter>
     </ClInclude>
-    <ClInclude Include="raster.cuh">
-      <Filter>Header Files\Renderer\GPU Renderer</Filter>
-    </ClInclude>
     <ClInclude Include="math.h">
       <Filter>Header Files\Math\CPU Math</Filter>
     </ClInclude>
     <ClInclude Include="vertex.h">
       <Filter>Header Files\Math\CPU Math</Filter>
+    </ClInclude>
+    <ClInclude Include="raster.cuh">
+      <Filter>Header Files\Renderer\GPU Renderer</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

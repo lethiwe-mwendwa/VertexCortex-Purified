@@ -16,7 +16,7 @@ void update(float deltaTime);
 void destroy();
 
 
-// Event stuff to do
+// Event stuff to do?
 
 //void onResize(int width, int height);
 
