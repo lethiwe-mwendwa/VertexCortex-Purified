@@ -34,7 +34,7 @@ __global__ void drawRectKernel(int x_start, int y_start, int width, int height, 
 }
 
 
-void drawLineGPU(int x0, int x1, int y0, int y1, uint32_t colour, frameBuffer* fb) {
+void drawLineGPU(int x0, int y0, int x1, int y1, uint32_t colour, frameBuffer* fb) {
 
 	// update GPU framebuffer
 	fb->updateDeviceColourbuffer();
@@ -68,7 +68,7 @@ void drawLineGPU(int x0, int x1, int y0, int y1, uint32_t colour, frameBuffer* f
 		Pk = 2 * (dx)-dy;
 
 		//Pick a fixed block size (say, 256 threads), then calculate the number of blocks based on the line length.
-		int blockCount = ( (dy + 1) + threadCount - 1) / threadCount;
+		int blockCount = ( (dy+1) + threadCount - 1) / threadCount;
 
 		// and then inside use index = blockIdx.x * blockDim.x+ threadIdx.x
 
@@ -80,7 +80,7 @@ void drawLineGPU(int x0, int x1, int y0, int y1, uint32_t colour, frameBuffer* f
 
 		// Pick a fixed block size (say, 256 threads), then calculate the number of blocks based on the line length.
 
-		int blockCount = ( (dx + 1) + threadCount - 1) / threadCount;
+		int blockCount = ( (dx+1) + threadCount - 1) / threadCount;
 
 		// and then inside use index = blockIdx.x * blockDim.x+ threadIdx.x
 
@@ -99,7 +99,7 @@ __global__ void drawLineKernelCase1(int x_start, int x_end, int y_start, int y_e
 
 	int index = blockIdx.x * blockDim.x + threadIdx.x;
 
-	if (index > dy + 1) {
+	if (index > dy) {
 		return;
 	};
 	
@@ -114,7 +114,7 @@ __global__ void drawLineKernelCase1(int x_start, int x_end, int y_start, int y_e
 	}
 
 	// check how many times X increments from x_start to where we are now, so we have the correct val
-	for (int i = 0; i < index; i++) {
+	for (int i = index; i != 0; i--){
 		if (Pk < 0) {
 
 			Pk += 2 * (dx);
@@ -139,7 +139,7 @@ __global__ void drawLineKernelCase2(int x_start, int x_end, int y_start, int y_e
 
 	int index = blockIdx.x * blockDim.x + threadIdx.x;
 
-	if (index > dx + 1) {
+	if (index > dx ) {
 		return;
 	};
 
@@ -154,7 +154,7 @@ __global__ void drawLineKernelCase2(int x_start, int x_end, int y_start, int y_e
 	}
 
 	// check how many times Y increments from Y_start to where we are now, so we have the correct val
-	for (int i = 0; i < index; i++) {
+	for (int i = index; i != 0; i--){
 		if (Pk < 0) {
 			Pk += 2 * (dy);
 		}
@@ -172,14 +172,15 @@ __global__ void drawLineKernelCase2(int x_start, int x_end, int y_start, int y_e
 
 }
 
-void drawTriangleWireframeGPU(Vec2 A, Vec2 B, Vec2 C, uint32_t colour, frameBuffer& fb){
+void drawTriangleWireframeGPU(Vec2 A, Vec2 B, Vec2 C, uint32_t colour, frameBuffer* fb){
 
-	drawLineGPU();
-	drawLineGPU();
-	drawLineGPU();
+	// this is horrid.
+	drawLineGPU(A.x, A.y, B.x, B.y, colour, fb);
+	drawLineGPU(B.x, B.y, C.x, C.y, colour, fb);
+	drawLineGPU(C.x, C.y, A.x, A.y, colour, fb);
 
 }
 
-void drawTriangleGPU(Vec2 A, Vec2 B, Vec2 C, uint32_t colour, frameBuffer& fb) {
-
+void drawTriangleGPU(Vec2 A, Vec2 B, Vec2 C, uint32_t colour, frameBuffer* fb) {
+	return;
 }

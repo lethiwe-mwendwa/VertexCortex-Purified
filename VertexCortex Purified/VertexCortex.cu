@@ -87,7 +87,7 @@ VertexCortexApp
 
 void testCode(frameBuffer* fb, Window* window) {
 
-	//drawLine(200, 400, 70, 200, packColourBGR(255, 255, 255), *window->mainBuffer);
+	drawLine(200, 400, 70, 200, packColourBGR(255, 255, 255), *window->mainBuffer);
 
 	drawLineGPU(200, 400, 70, 200, packColourBGR(255, 255, 255), window->mainBuffer);
 
@@ -100,11 +100,15 @@ void testCode(frameBuffer* fb, Window* window) {
 	Vec2 B = { 600, 100 };
 	Vec2 C = { 800, 500 };
 
-	//drawTriangleWireframe(A, B, C, packColourBGR(255, 255, 255), *MainWindow.mainBuffer);
+	drawTriangleWireframeGPU(A, B, C, packColourBGR(255, 255, 255), window->mainBuffer);
+
+	drawTriangleWireframe(A, B, C, packColourBGR(255, 255, 255), *window->mainBuffer);
 
 	Vertex2 Av = { Vec2(200, 500), Colour(255, 0, 0) };
 	Vertex2 Bv = { Vec2(400, 100), Colour(0, 255, 0) };
 	Vertex2 Cv = { Vec2(600, 500), Colour(0, 0, 255) };
+
+	
 
 	//drawTriangle(Av, Bv, Cv, *fb);
 

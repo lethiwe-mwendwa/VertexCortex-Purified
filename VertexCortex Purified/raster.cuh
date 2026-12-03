@@ -6,6 +6,7 @@
 #include "framebuffer.h"
 #include "Window.h"
 #include <iostream>
+#include "math.h"
 
 
 // first kernel to work on!
@@ -19,7 +20,6 @@ __global__ void drawLineKernelCase2(int x_start, int x_end, int y_start, int y_e
 
 __global__ void drawLineKernelCase1(int x_start, int x_end, int y_start, int y_end, uint32_t colour, int fbHeight, int fbWidth, uint32_t* cb, int dy, int dx, int sx, int sy, int Pk);
 
+void drawTriangleWireframeGPU(Vec2 A, Vec2 B, Vec2 C, uint32_t colour, frameBuffer* fb);
 
-void drawTriangleWireframeGPU(Vec2, Vec2, Vec2, uint32_t colour, frameBuffer&);
-
-void drawTriangleGPU(Vertex2, Vertex2, Vertex2, frameBuffer&);
+void drawTriangleGPU(Vec2 A, Vec2 B, Vec2 C, uint32_t colour, frameBuffer* fb);
