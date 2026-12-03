@@ -1,10 +1,11 @@
 #include "raster.cuh"
-
+#include "math.h"
 
 
 // x and y signify the starting point.
 // << grid, block>>
 // TODO make code readable. this is a fuckin mess
+// TODO!!! okay  so, what if we wanted to draw a lot of rects at the same time? wouldn't we just end up waiting for each one to complete?
 void drawRectGPU(int x, int y, int width, int height, uint32_t colour, frameBuffer* fb) {
 
 	// update GPU framebuffer
@@ -168,5 +169,17 @@ __global__ void drawLineKernelCase2(int x_start, int x_end, int y_start, int y_e
 		cb[y * fbWidth + x] = colour;
 
 	}
+
+}
+
+void drawTriangleWireframeGPU(Vec2 A, Vec2 B, Vec2 C, uint32_t colour, frameBuffer& fb){
+
+	drawLineGPU();
+	drawLineGPU();
+	drawLineGPU();
+
+}
+
+void drawTriangleGPU(Vec2 A, Vec2 B, Vec2 C, uint32_t colour, frameBuffer& fb) {
 
 }

@@ -13,9 +13,13 @@ void drawRectGPU(int x, int y, int width, int height, uint32_t colour, frameBuff
 
 __global__ void drawRectKernel(int x_start, int y_start, int width, int height, uint32_t colour, int fbHeight, int fbWidth, uint32_t* cb);
 
-
 void drawLineGPU(int x0, int x1, int y0, int y1, uint32_t colour, frameBuffer*);
 
 __global__ void drawLineKernelCase2(int x_start, int x_end, int y_start, int y_end, uint32_t colour, int fbHeight, int fbWidth, uint32_t* cb, int dy, int dx, int sx, int sy, int Pk);
 
 __global__ void drawLineKernelCase1(int x_start, int x_end, int y_start, int y_end, uint32_t colour, int fbHeight, int fbWidth, uint32_t* cb, int dy, int dx, int sx, int sy, int Pk);
+
+
+void drawTriangleWireframeGPU(Vec2, Vec2, Vec2, uint32_t colour, frameBuffer&);
+
+void drawTriangleGPU(Vertex2, Vertex2, Vertex2, frameBuffer&);
